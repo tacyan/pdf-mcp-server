@@ -1,0 +1,37 @@
+[package]
+name = "pdf-mcp-server"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# MCP Protocol
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.40", features = ["full"] }
+anyhow = "1.0"
+
+# HTTP Client for PDF downloads
+reqwest = { version = "0.12", features = ["blocking", "stream", "json"] }
+url = "2.5"
+
+# PDF Processing
+pdf-extract = "0.7"
+lopdf = "0.34"
+
+# Database
+rusqlite = { version = "0.32", features = ["bundled"] }
+chrono = { version = "0.4", features = ["serde"] }
+
+# Google Drive API
+google-drive3 = "5.0"
+yup-oauth2 = "9.0"
+hyper = "0.14"
+hyper-rustls = { version = "0.24", features = ["webpki-tokio", "http2"] }
+
+# Utilities
+sha2 = "0.10"
+hex = "0.4"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+lazy_static = "1.5"
+dirs = "5.0"
