@@ -116,7 +116,6 @@ pub async fn get_pdf_metadata(id: &str) -> Result<PdfMetadata> {
     Ok(metadata)
 }
 
-
 #[allow(dead_code)]
 pub async fn list_pdfs() -> Result<CallToolResult> {
     let mut conn = get_connection()?;

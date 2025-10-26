@@ -43,11 +43,8 @@ impl McpServer {
                 }
                 Err(e) => {
                     tracing::error!("Error handling request: {}", e);
-                    let error_response = JsonRpcResponse::error(
-                        None,
-                        -32603,
-                        format!("Internal error: {}", e),
-                    );
+                    let error_response =
+                        JsonRpcResponse::error(None, -32603, format!("Internal error: {}", e));
                     let response_json = serde_json::to_string(&error_response)?;
                     stdout.write_all(response_json.as_bytes()).await?;
                     stdout.write_all(b"\n").await?;
@@ -107,7 +104,9 @@ impl McpServer {
             }
             "tools/call" => {
                 let params: CallToolRequest = serde_json::from_value(
-                    request.params.ok_or_else(|| anyhow::anyhow!("params required"))?,
+                    request
+                        .params
+                        .ok_or_else(|| anyhow::anyhow!("params required"))?,
                 )?;
 
                 let arguments = params.arguments.unwrap_or_default();

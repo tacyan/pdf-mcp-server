@@ -1,6 +1,6 @@
+use crate::mcp::protocol::{CallToolResult, Content};
 use anyhow::Result;
 use serde::{Deserialize, Serialize};
-use crate::mcp::protocol::{CallToolResult, Content};
 
 #[derive(Debug, Serialize, Deserialize)]
 pub struct PdfSearchResult {
@@ -17,11 +17,16 @@ pub fn get_popular_free_pdfs(query: &str) -> Vec<PdfSearchResult> {
     let mut results = Vec::new();
 
     // Pro Git
-    if query_lower.contains("git") || query_lower.contains("version") || query_lower.contains("バージョン") {
+    if query_lower.contains("git")
+        || query_lower.contains("version")
+        || query_lower.contains("バージョン")
+    {
         results.push(PdfSearchResult {
             title: "Pro Git".to_string(),
-            url: "https://github.com/progit/progit2/releases/download/2.1.362/progit.pdf".to_string(),
-            description: "Scott Chacon & Ben Straub著。Gitの基礎から応用まで網羅した公式ガイド".to_string(),
+            url: "https://github.com/progit/progit2/releases/download/2.1.362/progit.pdf"
+                .to_string(),
+            description: "Scott Chacon & Ben Straub著。Gitの基礎から応用まで網羅した公式ガイド"
+                .to_string(),
             source: "GitHub".to_string(),
         });
     }
@@ -81,7 +86,10 @@ pub fn get_popular_free_pdfs(query: &str) -> Vec<PdfSearchResult> {
     }
 
     // Data Science
-    if query_lower.contains("data") || query_lower.contains("データ") || query_lower.contains("machine learning") {
+    if query_lower.contains("data")
+        || query_lower.contains("データ")
+        || query_lower.contains("machine learning")
+    {
         results.push(PdfSearchResult {
             title: "Introduction to Statistical Learning".to_string(),
             url: "https://www.statlearning.com/".to_string(),
@@ -94,14 +102,18 @@ pub fn get_popular_free_pdfs(query: &str) -> Vec<PdfSearchResult> {
     if query_lower.contains("linux") || query_lower.contains("リナックス") {
         results.push(PdfSearchResult {
             title: "The Linux Command Line".to_string(),
-            url: "https://sourceforge.net/projects/linuxcommand/files/TLCL/19.01/TLCL-19.01.pdf".to_string(),
+            url: "https://sourceforge.net/projects/linuxcommand/files/TLCL/19.01/TLCL-19.01.pdf"
+                .to_string(),
             description: "William Shotts著。Linuxコマンドラインの完全ガイド".to_string(),
             source: "SourceForge".to_string(),
         });
     }
 
     // Docker
-    if query_lower.contains("docker") || query_lower.contains("container") || query_lower.contains("コンテナ") {
+    if query_lower.contains("docker")
+        || query_lower.contains("container")
+        || query_lower.contains("コンテナ")
+    {
         results.push(PdfSearchResult {
             title: "Docker Deep Dive".to_string(),
             url: "https://github.com/nigelpoulton/docker-deepdive".to_string(),
@@ -124,7 +136,8 @@ pub fn get_popular_free_pdfs(query: &str) -> Vec<PdfSearchResult> {
     if results.is_empty() {
         results.push(PdfSearchResult {
             title: "Pro Git".to_string(),
-            url: "https://github.com/progit/progit2/releases/download/2.1.362/progit.pdf".to_string(),
+            url: "https://github.com/progit/progit2/releases/download/2.1.362/progit.pdf"
+                .to_string(),
             description: "Gitの完全ガイド（人気No.1）".to_string(),
             source: "GitHub".to_string(),
         });
@@ -152,13 +165,17 @@ pub async fn search_free_pdfs(query: &str) -> Result<CallToolResult> {
     if results.is_empty() {
         return Ok(CallToolResult {
             content: vec![Content::Text {
-                text: format!("「{}」に関連するPDFが見つかりませんでした。", query)
+                text: format!("「{}」に関連するPDFが見つかりませんでした。", query),
             }],
             is_error: Some(false),
         });
     }
 
-    let mut output = format!("🔍 「{}」の検索結果: {}件のPDFが見つかりました\n\n", query, results.len());
+    let mut output = format!(
+        "🔍 「{}」の検索結果: {}件のPDFが見つかりました\n\n",
+        query,
+        results.len()
+    );
 
     for (i, result) in results.iter().enumerate() {
         output.push_str(&format!(

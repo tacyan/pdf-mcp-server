@@ -14,8 +14,7 @@ pub async fn extract_text(pdf_id: &str) -> Result<CallToolResult> {
     }
 
     // PDFからテキストを抽出
-    let text = pdf_extract::extract_text(&file_path)
-        .context("Failed to extract text from PDF")?;
+    let text = pdf_extract::extract_text(&file_path).context("Failed to extract text from PDF")?;
 
     // 抽出したテキストを保存
     let text_path = file_path.with_extension("txt");

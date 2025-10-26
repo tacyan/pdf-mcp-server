@@ -83,7 +83,8 @@ pub async fn list_pdfs_advanced(
     if pdfs.is_empty() {
         return Ok(CallToolResult {
             content: vec![Content::Text {
-                text: "📚 PDFが見つかりませんでした。\n\n最初のPDFをダウンロードしてみましょう！".to_string(),
+                text: "📚 PDFが見つかりませんでした。\n\n最初のPDFをダウンロードしてみましょう！"
+                    .to_string(),
             }],
             is_error: None,
         });
@@ -104,16 +105,24 @@ pub async fn list_pdfs_advanced(
     // 表形式で出力
     let mut output = String::new();
 
-    output.push_str("╔═══════════════════════════════════════════════════════════════════════════════╗\n");
-    output.push_str("║                          📚 PDF ライブラリ                                     ║\n");
-    output.push_str("╠═══════════════════════════════════════════════════════════════════════════════╣\n");
+    output.push_str(
+        "╔═══════════════════════════════════════════════════════════════════════════════╗\n",
+    );
+    output.push_str(
+        "║                          📚 PDF ライブラリ                                     ║\n",
+    );
+    output.push_str(
+        "╠═══════════════════════════════════════════════════════════════════════════════╣\n",
+    );
     output.push_str(&format!(
         "║ 📊 統計: 合計 {} 冊 | 総サイズ {:.2} MB | テキスト抽出済み {} 冊              ║\n",
         total_count,
         total_size as f64 / 1024.0 / 1024.0,
         extracted_count
     ));
-    output.push_str("╚═══════════════════════════════════════════════════════════════════════════════╝\n\n");
+    output.push_str(
+        "╚═══════════════════════════════════════════════════════════════════════════════╝\n\n",
+    );
 
     // カテゴリごとに表示
     let mut categories: Vec<_> = by_category.keys().collect();
@@ -122,7 +131,9 @@ pub async fn list_pdfs_advanced(
     for cat in categories {
         let books = &by_category[cat];
         output.push_str(&format!("📁 {} ({}冊)\n", cat, books.len()));
-        output.push_str("┌────────────────────────────────────────────────────────────────────────────┐\n");
+        output.push_str(
+            "┌────────────────────────────────────────────────────────────────────────────┐\n",
+        );
 
         for (idx, pdf) in books.iter().enumerate() {
             let title = pdf.title.as_deref().unwrap_or("タイトルなし");
@@ -154,7 +165,9 @@ pub async fn list_pdfs_advanced(
             }
         }
 
-        output.push_str("└────────────────────────────────────────────────────────────────────────────┘\n\n");
+        output.push_str(
+            "└────────────────────────────────────────────────────────────────────────────┘\n\n",
+        );
     }
 
     // 使い方ヒント

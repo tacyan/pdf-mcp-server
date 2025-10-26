@@ -78,8 +78,7 @@ pub async fn upload_to_drive(pdf_id: &str, folder_id: Option<&str>) -> Result<Ca
     })
 }
 
-async fn get_authenticator(
-) -> Result<
+async fn get_authenticator() -> Result<
     yup_oauth2::authenticator::Authenticator<
         hyper_rustls::HttpsConnector<hyper::client::connect::HttpConnector>,
     >,
@@ -113,9 +112,7 @@ async fn get_authenticator(
 
 fn get_credentials_path() -> Result<std::path::PathBuf> {
     let home = dirs::home_dir().context("Could not find home directory")?;
-    Ok(home
-        .join(".pdf-mcp-server")
-        .join("google-credentials.json"))
+    Ok(home.join(".pdf-mcp-server").join("google-credentials.json"))
 }
 
 fn get_token_cache_path() -> Result<std::path::PathBuf> {

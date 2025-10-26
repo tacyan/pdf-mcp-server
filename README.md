@@ -112,6 +112,30 @@ open ~/Library/Application\ Support/Claude/
 
 ---
 
+## 🧩 Cursor / Codex でも使う
+
+`pdf-mcp-server` には、各クライアント向けの設定スニペットを自動生成する `config` サブコマンドを追加しています。初心者でも迷わないように、次の順番で作業すれば確実に導入できます。
+
+### 手順1: 実行ファイルのパスを確認する
+- リポジトリ直下で `pwd`（macOS/Linux）または `Get-Location`（Windows PowerShell）を実行して、プロジェクトの絶対パスを控えます。
+- `ls target/release/pdf-mcp-server` / `Test-Path .\target\release\pdf-mcp-server.exe` でバイナリが存在するかチェックし、なければ `cargo build --release` を再実行します。
+- `target/release/pdf-mcp-server --help` もしくは `./target/release/pdf-mcp-server.exe --help` で動作確認しておくと安心です。
+
+### 手順2: テンプレートを生成する
+- macOS / Linux: `target/release/pdf-mcp-server config <client>`
+- Windows PowerShell: `./target/release/pdf-mcp-server.exe config <client>`
+- `<client>` には `cursor` / `codex` / `claude-desktop` を指定します。出力には絶対パス入りのテンプレートと、具体的な作業手順が日本語で表示されます。
+- 必要であれば `--output <ファイルパス>` と `--force` を併用してテンプレートをファイルに書き出したり、`--apply-default` で既定パスへ直接書き込むこともできます。
+
+### 手順3: 各クライアントに反映する
+- **Claude Desktop**: `claude_desktop_config.json` を編集し、`mcpServers` に `"pdf-manager"` ブロックを追加 → アプリを再起動。
+- **Cursor**: `target/release/pdf-mcp-server config cursor --apply-default`（初回）またはコマンドパレットで `Open mcp.json` を開き、`mcpServers` に `"pdf-manager"` ブロックを追加 → `Reload MCP Servers` を実行または再起動。
+- **Codex (CLI/IDE)**: `codex config edit` または `~/.codex/config.toml` を開き、`[mcp_servers.pdf_manager]` ブロックを追記 → `codex mcp list` で認識を確認。
+
+こうしておけば、Claude Desktop 以外の環境でも同じ MCP サーバー定義を安全に共有できます。テンプレートは常に最新の実行パスで生成されるため、マシンを移動した場合でも `config` コマンドをもう一度実行するだけで再設定可能です。
+
+---
+
 ## 💡 よくある質問
 
 ### Q: どんなPDFがダウンロードできますか？
